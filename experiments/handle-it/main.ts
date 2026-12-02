@@ -157,7 +157,9 @@ gsap.ticker.add((_, deltaMs) => {
 
   // высота видимой области на z=0 → модель занимает params.size от неё
   const viewH = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(FOV / 2))
-  fit.scale.setScalar(viewH * params.size * unit)
+  // на портретном экране (телефон) модель меньше — иначе кисть закрывает весь текст
+  const mobile = innerWidth < innerHeight ? params.mobileScale : 1
+  fit.scale.setScalar(viewH * params.size * mobile * unit)
 
   action.time = grip.t
   mixer.update(0)

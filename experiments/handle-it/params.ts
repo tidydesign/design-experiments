@@ -4,6 +4,7 @@ import { createParams, type ParamGroup } from '../../src/panel'
 const defaults = {
   // Model
   size: 0.9, // высота модели, доля высоты экрана
+  mobileScale: 0.5, // множитель размера на портретном экране (телефон)
   exposure: 0.5, // яркость рендера
   smooth: 2, // уровни подразбиения: каждый делит треугольник на 4 и скругляет форму
   leanRight: 30, // град — наклон кисти вправо в плоскости экрана
@@ -23,6 +24,7 @@ export const PARAM_GROUPS: ParamGroup<keyof Params>[] = [
     title: 'Model',
     params: [
       { key: 'size', label: 'Size', min: 0.2, max: 1.5, step: 0.01, hint: 'share of screen height' },
+      { key: 'mobileScale', label: 'Mobile scale', min: 0.2, max: 1.5, step: 0.05, hint: '× size on portrait screens' },
       { key: 'exposure', label: 'Exposure', min: 0.2, max: 3, step: 0.05 },
       { key: 'smooth', label: 'Smoothing', min: 0, max: 3, step: 1, hint: 'subdivision levels, each ×4 triangles' },
       { key: 'leanRight', label: 'Lean right', min: -90, max: 90, step: 1, hint: 'degrees' },
