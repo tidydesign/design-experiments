@@ -1,0 +1,11 @@
+{
+  "title": "Handle It",
+  "description": "A 3D hand over giant type: it turns to follow the cursor, closes into a grip while the mouse is held and opens again on release. Model: \"the Hand\" by sayjing (Sketchfab).",
+  "tags": [
+    "three.js",
+    "3d",
+    "gltf",
+    "cursor"
+  ],
+  "date": "2026-12-02"
+}

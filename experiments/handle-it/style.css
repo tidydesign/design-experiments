@@ -1,0 +1,39 @@
+html, body { background: #000; overflow: hidden; }
+
+.stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  user-select: none;
+}
+
+/* Кегль подбирает main.ts, чтобы строка заняла всю ширину минус 16px с каждой стороны */
+.title {
+  margin: 0;
+  padding: 0 16px;
+  width: 100%;
+  box-sizing: border-box; /* иначе padding прибавляется к 100% и строка уезжает вправо */
+  text-align: center;
+  color: #c0c0c0;
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.title span {
+  display: inline-block;
+  /* отрицательный трекинг висит и после последней буквы — возвращаем, чтобы строка была по центру */
+  padding-right: 0.03em;
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
