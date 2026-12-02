@@ -9,25 +9,14 @@ html, body { background: #000; overflow: hidden; }
   user-select: none;
 }
 
-/* Кегль подбирает main.ts, чтобы строка заняла всю ширину минус 16px с каждой стороны */
+/* Видимый текст рисуется в WebGL (чтобы его преломляло стекло); h1 остаётся для скринридеров */
 .title {
-  margin: 0;
-  padding: 0 16px;
-  width: 100%;
-  box-sizing: border-box; /* иначе padding прибавляется к 100% и строка уезжает вправо */
-  text-align: center;
-  color: #c0c0c0;
-  font-weight: 800;
-  line-height: 0.8;
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
   white-space: nowrap;
-  pointer-events: none;
-}
-.title span {
-  display: inline-block;
-  /* отрицательный трекинг висит и после последней буквы — возвращаем, чтобы строка была по центру */
-  padding-right: 0.03em;
 }
 
 canvas {
@@ -37,3 +26,5 @@ canvas {
   height: 100%;
   display: block;
 }
+
+.stage.is-grabbing { cursor: grabbing; }
